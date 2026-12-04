@@ -1,10 +1,12 @@
 """
 Django settings for el_sitio_backend project.
 """
-
+import os
 from pathlib import Path
-
+from dotenv import load_dotenv
 import django.db.backends.mysql.base
+
+
 
 # Parche seguro para evitar la comprobación de versión en Django
 def skip_check(self, database_features):
@@ -22,9 +24,10 @@ BaseDatabaseWrapper.check_database_version_supported = skip_version_check
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR.parent / ".env", override=True)
 
 # Quick-start development settings - unsuitable for production
-SECRET_KEY = 'django-insecure-cambia-esta-clave-por-una-segura'
+SECRET_KEY = os.environ.get("SECRET_KEY",'elsitio2026')
 
 DEBUG = True
 
@@ -79,11 +82,11 @@ WSGI_APPLICATION = 'el_sitio_backend.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'el_sitio',
-        'USER': 'root',
-        'PASSWORD': 'stiven',       # Escribe tu contraseña aquí si le pusiste una durante la instalación, o déjala vacía si no.
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'NAME': os.environ.get('DB_NAME', 'el_sitio'),
+        'USER': os.environ.get('DB_USER', 'root'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+        'HOST': os.environ.get('DB_HOST', 'localhost'),
+        'PORT': os.environ.get('DB_PORT', '3306'),
     }
 }
 
