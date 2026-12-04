@@ -50,9 +50,12 @@ pip install -r requirements.txt
 4. Configurar variables de entorno
 Crea un archivo .env en la raíz del proyecto (El sitio/.env) con la siguiente estructura y complétalo con tus credenciales locales de MySQL:
 
-SECRET_KEY=tu_clave_secreta_aqui
+SECRET_KEY=
 DB_NAME=el_sitio
 DB_USER=root
+DB_PASSWORD=
+DB_HOST=localhost
+DB_PORT=3306
 
 5. Crear la base de datos y ejecutar migraciones
 Asegúrate de tener creada la base de datos el_sitio en MySQL y luego ejecuta:
