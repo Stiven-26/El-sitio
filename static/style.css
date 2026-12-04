@@ -1,0 +1,241 @@
+/* ============================================================================
+   ESTILOS CSS - COMIDAS RÁPIDAS EL SITIO (ESTILO NEÓN)
+   ========================================================================== */
+
+/* 1. CONFIGURACIÓN GENERAL */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fondo oscuro profundo idéntico al concepto nocturno del logo */
+body {
+    background-color: #0b0b0b;
+    color: #ffffff;
+    padding: 20px;
+    padding-bottom: 50px;
+}
+
+/* 2. ENCABEZADO */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #00ffff; /* Línea estilo neón cian */
+    background: #111111;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+h1 img {
+    max-width: 300px;      /* Ancho máximo del logo (puedes subirlo a 300px o bajarlo si quieres) */
+    width: 100%;           /* Se adapta bien si abres la página desde un celular */
+    height: auto;          /* Mantiene la proporción correcta de la imagen */
+    border-radius: 15px;   /* Redondea un poquito los bordes de la imagen */
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3); /* Un destello neón suave alrededor del logo */
+}
+
+header h2 {
+    color: #00ff66;        /* Verde neón idéntico al logo */
+    text-shadow: 0 0 8px #00ff66;
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+/* 3. CONTENEDOR DEL MENÚ (Cuadrícula adaptable) */
+.menu-container {
+    max-width: 1100px;
+    margin: 0 auto 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* Tarjeta individual de cada plato */
+.card {
+    background: #161616;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efecto al pasar el mouse por encima de la tarjeta */
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #00ffff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+/* Etiqueta de la categoría dentro de cada tarjeta */
+.categoria-tag {
+    font-size: 0.75rem;
+    color: #00ffff;
+    background: rgba(0, 255, 255, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+    align-self: flex-start;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card h3 {
+    color: #00ff66; /* Verde neón para resaltar el nombre del plato */
+    text-shadow: 0 0 5px rgba(0, 255, 102, 0.4);
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #bbb;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    flex-grow: 1; /* Hace que la descripción ocupe el espacio necesario uniformemente */
+}
+
+.precio {
+    font-size: 1.2rem;
+    color: #00ffff; /* Cian neón para los precios */
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.4);
+}
+
+/* Botón de agregar al pedido estilo neón */
+button {
+    background: transparent;
+    color: #ff007f;
+    border: 2px solid #ff007f;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    width: 100%;
+}
+
+button:hover {
+    background: #ff007f;
+    color: #fff;
+    box-shadow: 0 0 15px #ff007f;
+}
+
+/* 4. SECCIÓN DEL CARRITO DE COMPRAS */
+.carrito-section {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #161616;
+    border: 2px solid #00ff66;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.25);
+}
+
+.carrito-section h3 {
+    color: #00ff66;
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow: 0 0 8px #00ff66;
+    font-size: 1.4rem;
+}
+
+#lista-carrito {
+    list-style: none;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+}
+
+/* Estilo para que el botón de sacar del carrito se alinee correctamente */
+#lista-carrito li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #222;
+    color: #ddd;
+}
+
+#lista-carrito .btn-eliminar {
+    width: auto !important;
+    background: transparent;
+    border: 1px solid #ff007f;
+    color: #ff007f;
+    cursor: pointer;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+#lista-carrito .btn-eliminar:hover {
+    background: #ff007f;
+    color: #fff;
+    box-shadow: 0 0 8px #ff007f;
+}
+
+.total {
+    font-size: 1.3rem;
+    text-align: right;
+    color: #00ffff;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+}
+
+/* Botón principal de WhatsApp */
+.btn-whatsapp {
+    display: block;
+    width: 100%;
+    background: #00ff66;
+    color: #000;
+    text-align: center;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1.05rem;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.6);
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-whatsapp:hover {
+    background: #00cc52;
+    box-shadow: 0 0 25px #00ff66;
+    transform: scale(1.02);
+}
+
+
+/* Botón flotante del carrito forzado */
+/* Estilo del botón flotante */
+.carrito-flotante {
+    position: fixed !important;
+    bottom: 25px !important;
+    right: 25px !important;
+    background-color: #ff007f !important;
+    color: #ffffff !important;
+    padding: 12px 22px !important;
+    border-radius: 50px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5) !important;
+    display: block !important; /* Forzado a mostrarse para prueba */
+    z-index: 999999 !important;
+    font-weight: bold !important;
+    font-size: 16px !important;
+}
+.carrito-flotante:hover {
+    transform: scale(1.05);
+}
